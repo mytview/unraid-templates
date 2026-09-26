@@ -42,8 +42,11 @@ If transcodes fail while direct play works, check the share that holds `/transco
 
 ## Hardware transcoding (Intel iGPU)
 
-Enter `/dev/dri` in the **GPU for hardware transcoding** field (no spaces) and set `TRANSCODE_HWACCEL`
-to `1`. Leave the field empty on hosts without an iGPU.
+Set `TRANSCODE_HWACCEL` to `1` and, in Advanced View, add to **Extra Parameters** (no trailing spaces):
+
+```
+--device=/dev/dri:/dev/dri
+```
 
 The image carries its own VA driver stack. Check it from the Unraid terminal with
 `docker exec MytView vainfo`. Without a GPU, live transcoding uses the CPU (it only runs when a

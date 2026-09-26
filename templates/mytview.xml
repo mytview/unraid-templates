@@ -19,9 +19,9 @@ First run: open the WebUI and sign up. The first account becomes the owner. Then
   <ReadMe>https://github.com/mytview/mytview-server#readme</ReadMe>
   <Category>MediaServer:Video</Category>
   <ExtraSearchTerms>video library player media server channels series movies sidecar info.json nfo</ExtraSearchTerms>
-  <Requires>Optional, for hardware transcoding on an Intel iGPU: enter /dev/dri in the GPU field and set TRANSCODE_HWACCEL to 1. Without it, transcoding uses the CPU (it only runs when a device cannot play a file directly).</Requires>
+  <Requires>Optional, for hardware transcoding on an Intel iGPU: set TRANSCODE_HWACCEL to 1 and add --device=/dev/dri:/dev/dri to Extra Parameters (Advanced View). Without it, transcoding uses the CPU (it only runs when a device cannot play a file directly).</Requires>
   <Changes>### 2026-09-26
-- Initial template (server 0.4.10). GPU passthrough as a template field.</Changes>
+- Initial template (server 0.4.10).</Changes>
   <Date>2026-09-26</Date>
   <MinVer>6.10</MinVer>
   <License>GPL-3.0</License>
@@ -34,8 +34,7 @@ First run: open the WebUI and sign up. The first account becomes the owner. Then
   <Config Name="Video library (read-only)" Target="/media" Default="/mnt/user/media" Mode="ro" Description="Your video library. Mounted read-only: MytView never writes to, moves or deletes anything here. Pick the folder that holds your collections; inside the app you then add each sub-folder as a library (Admin > Libraries)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media</Config>
   <Config Name="Data (accounts, watch state, index)" Target="/data" Default="/mnt/user/appdata/mytview/data" Mode="rw" Description="Accounts, sessions, watch progress and the library index. Back this up: the index rebuilds from disk, your users and their progress do not." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mytview/data</Config>
   <Config Name="Transcode scratch" Target="/transcodes" Default="/mnt/user/appdata/mytview/transcodes" Mode="rw" Description="Working space for live-transcode segments (they exist only while someone is watching) and the resized-artwork cache. Keep it on a cache pool and outside your library share. If the share this lives on has a Minimum free space larger than the pool can honour, Unraid refuses new files and transcodes fail." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mytview/transcodes</Config>
-  <Config Name="TRANSCODE_HWACCEL" Target="TRANSCODE_HWACCEL" Default="0" Mode="" Description="1 = Intel VAAPI hardware encoding for live transcodes. Also enter /dev/dri in the GPU field. Falls back to the CPU automatically if the GPU path fails." Type="Variable" Display="always" Required="false" Mask="false">0</Config>
-  <Config Name="GPU for hardware transcoding" Target="/dev/dri" Default="" Mode="" Description="Optional. Enter /dev/dri to pass an Intel or AMD iGPU through for VAAPI encoding (with TRANSCODE_HWACCEL = 1). Leave empty for CPU transcoding or on hosts without /dev/dri. No spaces." Type="Device" Display="always" Required="false" Mask="false"/>
+  <Config Name="TRANSCODE_HWACCEL" Target="TRANSCODE_HWACCEL" Default="0" Mode="" Description="1 = Intel VAAPI hardware encoding for live transcodes. Also add --device=/dev/dri:/dev/dri to Extra Parameters (Advanced View). Falls back to the CPU automatically if the GPU path fails." Type="Variable" Display="always" Required="false" Mask="false">0</Config>
   <Config Name="ALLOW_SIGNUP" Target="ALLOW_SIGNUP" Default="invite" Mode="" Description="invite = the first account becomes the owner, then a single-use invite link is required. all = open signup. off = no new accounts." Type="Variable" Display="advanced" Required="false" Mask="false">invite</Config>
   <Config Name="ALLOW_INVITES" Target="ALLOW_INVITES" Default="owner" Mode="" Description="Who may create invite links: owner or all." Type="Variable" Display="advanced" Required="false" Mask="false">owner</Config>
   <Config Name="SCAN_INTERVAL" Target="SCAN_INTERVAL" Default="5" Mode="" Description="Minutes between library rescans (incremental, cheap). 0 = only on start and on demand." Type="Variable" Display="advanced" Required="false" Mask="false">5</Config>
