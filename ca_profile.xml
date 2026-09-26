@@ -1,0 +1,7 @@
+<CommunityApplications>
+  <Profile>Templates for MytView, a self-hosted, read-only player for a video library of files plus metadata sidecars (.info.json, or Kodi/Emby .nfo for TV series and movies), with native iPhone, iPad, Apple TV, Android, Google TV and Samsung TV apps. Server source (GPL-3.0): https://github.com/fbartolini/mytview-server. Support: open an issue there.</Profile>
+  <Icon>https://raw.githubusercontent.com/fbartolini/unraid-templates/main/icon.png</Icon>
+  <WebPage>https://mytview.com</WebPage>
+  <DonateLink>https://buymeacoffee.com/fbartolini</DonateLink>
+  <DonateText>Support MytView</DonateText>
+</CommunityApplications>
