@@ -4,7 +4,7 @@ Community Applications templates for [MytView](https://mytview.com), a self-host
 player for a video library of files plus metadata sidecars (`.info.json`, or Kodi/Emby `.nfo` for
 TV series and movies), with native iPhone, iPad, Apple TV, Android, Google TV and Samsung TV apps.
 
-Server source (GPL-3.0): https://github.com/fbartolini/mytview-server
+Server source (GPL-3.0): https://github.com/mytview/mytview-server
 Image: https://hub.docker.com/r/fbartolini/mytview
 
 ## Install
@@ -16,7 +16,7 @@ path and leave the rest at the defaults.
 
 ```bash
 wget -O /boot/config/plugins/dockerMan/templates-user/my-MytView.xml \
-  https://raw.githubusercontent.com/fbartolini/unraid-templates/main/templates/mytview.xml
+  https://raw.githubusercontent.com/mytview/unraid-templates/main/templates/mytview.xml
 ```
 
 then Docker tab, Add Container, pick `MytView` from the Template dropdown.
@@ -54,5 +54,5 @@ device cannot play a file directly).
 
 ## Support
 
-Open an issue at https://github.com/fbartolini/mytview-server/issues. Full option reference:
+Open an issue at https://github.com/mytview/mytview-server/issues. Full option reference:
 the server README.
