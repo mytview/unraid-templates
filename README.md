@@ -24,7 +24,7 @@ then Docker tab, Add Container, pick `MytView` from the Template dropdown.
 ## After installing
 
 1. Open the WebUI and **sign up**. The first account becomes the owner.
-2. **Admin > Libraries**: add each collection as a library (a sub-folder of the mounted library
+2. **Avatar menu → Server → Libraries**: add each collection as a library (a sub-folder of the mounted library
    plus a format: channels, series or movies). Indexing runs in the background.
 3. Point the apps at `http://your-server:8700` and sign in with the same account. TVs sign in by
    scanning a code with the phone app.
@@ -54,5 +54,5 @@ device cannot play a file directly).
 
 ## Support
 
-Open an issue at https://github.com/mytview/mytview-server/issues. Full option reference:
-the server README.
+Docs: https://mytview.com/docs/ (install, getting started, full configuration reference).
+Issues: https://github.com/mytview/mytview-server/issues.
