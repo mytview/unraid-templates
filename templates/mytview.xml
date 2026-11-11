@@ -20,12 +20,17 @@ First run: open the WebUI and sign up. The first account becomes the owner. Then
   <Category>MediaServer:Video</Category>
   <ExtraSearchTerms>video library player media server channels series movies sidecar info.json nfo</ExtraSearchTerms>
   <Requires>Optional, for hardware transcoding on an Intel iGPU: set TRANSCODE_HWACCEL to 1 and add --device=/dev/dri:/dev/dri to Extra Parameters (Advanced View). Without it, transcoding uses the CPU (it only runs when a device cannot play a file directly).</Requires>
-  <Changes>### 2026-09-28
+  <Changes>### 2026-11-11
+- Server 0.4.11. On the web: hover previews with captions, a theater mode that widens the player instead of covering the page, a Recent tab beside Related, season headings on show pages, and the season and episode shown on the video page.
+- "Support this creator" links and channel descriptions on channel pages.
+- Nothing changes in the template. Update the container from the Docker tab. Release notes: https://github.com/mytview/mytview-server/releases
+
+### 2026-09-28
 - Description: correct menu path, link to the docs site.
 
 ### 2026-09-26
 - Initial template (server 0.4.10).</Changes>
-  <Date>2026-09-28</Date>
+  <Date>2026-11-11</Date>
   <MinVer>6.10</MinVer>
   <License>GPL-3.0</License>
   <DonateText>Support MytView</DonateText>
